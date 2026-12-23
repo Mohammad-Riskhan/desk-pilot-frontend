@@ -5,7 +5,9 @@ import { useCategories } from '@/api/hooks/useCategories'
 import { useUsers } from '@/api/hooks/useUsers'
 import type { UserListItem } from '@/api/types'
 import type { UserGroup } from '@/api/users'
+import { ChoiceButtons } from '@/components/ChoiceButtons'
 import { PageHeader } from '@/components/PageHeader'
+import { Pagination } from '@/components/Pagination'
 import { QueryState } from '@/components/QueryState'
 import { Button } from '@/components/ui/button'
 import { TextField } from '@/components/ui/text-field'
@@ -50,21 +52,14 @@ export function UsersPage() {
       />
 
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
-          {groups.map(({ value, labelKey }) => (
-            <Button
-              key={value}
-              variant={group === value ? 'primary' : 'outline'}
-              aria-pressed={group === value}
-              onClick={() => {
-                setGroup(value)
-                setPage(0)
-              }}
-            >
-              {t(labelKey)}
-            </Button>
-          ))}
-        </div>
+        <ChoiceButtons
+          options={groups.map(({ value, labelKey }) => ({ value, label: t(labelKey) }))}
+          value={group}
+          onChange={(value) => {
+            setGroup(value)
+            setPage(0)
+          }}
+        />
         <div className="w-full sm:w-72">
           <TextField
             label={t('users.search')}
@@ -115,21 +110,7 @@ export function UsersPage() {
               </li>
             ))}
           </ul>
-          {users.data.totalPages > 1 && (
-            <nav aria-label={t('common.pages')} className="mt-4 flex items-center justify-center gap-4">
-              <Button variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}>
-                {t('common.previous')}
-              </Button>
-              <p>{t('common.pageOf', { page: page + 1, total: users.data.totalPages })}</p>
-              <Button
-                variant="outline"
-                disabled={page + 1 >= users.data.totalPages}
-                onClick={() => setPage(page + 1)}
-              >
-                {t('common.next')}
-              </Button>
-            </nav>
-          )}
+          <Pagination page={page} totalPages={users.data.totalPages} onChange={setPage} />
         </>
       )}
 

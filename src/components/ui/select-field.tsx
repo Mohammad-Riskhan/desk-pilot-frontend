@@ -1,24 +1,29 @@
-import { useId, type ComponentProps } from 'react'
+import type { ComponentProps } from 'react'
+import { controlClass, Field, type FieldProps } from './field'
 
-interface SelectFieldProps extends ComponentProps<'select'> {
-  label: string
+interface SelectFieldProps extends FieldProps, ComponentProps<'select'> {
   options: { value: string; label: string }[]
+  /** Shown while nothing is chosen */
+  placeholder?: string
 }
 
-export function SelectField({ label, options, ...props }: SelectFieldProps) {
-  const id = useId()
+export function SelectField({ label, hint, error, options, placeholder, ...props }: SelectFieldProps) {
   return (
-    <div className="grid gap-1.5">
-      <label htmlFor={id} className="font-medium">
-        {label}
-      </label>
-      <select id={id} className="min-h-11 w-full rounded-md border border-field bg-surface px-3" {...props}>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </div>
+    <Field label={label} hint={hint} error={error}>
+      {(control) => (
+        <select {...control} className={controlClass} {...props}>
+          {placeholder && (
+            <option value="" disabled>
+              {placeholder}
+            </option>
+          )}
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      )}
+    </Field>
   )
 }

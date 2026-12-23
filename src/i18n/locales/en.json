@@ -39,7 +39,8 @@
     "notFound": "Page not found",
     "goHome": "Go to home",
     "comingSoon": "This page is not built yet.",
-    "pages": "Pages"
+    "pages": "Pages",
+    "remove": "Remove"
   },
   "lang": {
     "label": "Language",
@@ -92,7 +93,8 @@
     "fileTooBig": "{{name}} is larger than 10 MB",
     "tooManyFiles": "You can attach up to 5 files",
     "companyCode": "Use 2–20 English letters or numbers, without spaces",
-    "passwordChars": "Use only English letters, numbers and symbols"
+    "passwordChars": "Use only English letters, numbers and symbols",
+    "fileType": "{{name}} is not an image, PDF or Office file"
   },
   "signup": {
     "title": "Create your company's help desk",
@@ -140,28 +142,30 @@
     "category": "Category",
     "chooseCategory": "Choose a category",
     "priority": "Priority",
-    "status": "Status",
     "assignee": "Assignee",
     "customer": "Customer",
     "unassigned": "Unassigned",
     "created": "Created",
     "updated": "Updated",
-    "attachments": "Attachments",
     "addFiles": "Add files",
-    "filesHint": "Up to 5 files, 10 MB each (images, PDF, Office documents, text)",
+    "filesHint": "Up to 5 files, 10 MB each (images, PDF, Office documents)",
     "submit": "Submit ticket",
     "createdToast": "Ticket {{key}} created",
     "newTitle": "New ticket",
     "escalated": "Escalated",
     "take": "Take it",
-    "taken": "You are now handling this ticket",
-    "reopenedFrom": "Reopened from an earlier ticket",
     "details": "Details",
     "language": "Language",
     "sentiment": "Customer mood",
-    "changeStatus": "Change status",
     "assignTo": "Assign to",
-    "updatedToast": "Ticket updated"
+    "customerEmail": "Customer's email",
+    "customerEmailHint": "The customer must already have an account.",
+    "noCategories": "Tickets cannot be created yet, because the company has no categories.",
+    "toInProgress": "Start working",
+    "toWaiting": "Wait for customer",
+    "toResolved": "Mark as resolved",
+    "close": "Close ticket",
+    "reopen": "Reopen ticket"
   },
   "sla": {
     "title": "SLA rules",
@@ -179,17 +183,14 @@
   },
   "conversation": {
     "title": "Conversation",
-    "empty": "No messages yet.",
-    "replyPlaceholder": "Write a reply…",
-    "notePlaceholder": "Write an internal note (customers cannot see it)…",
+    "replyPlaceholder": "Write a reply",
+    "notePlaceholder": "Write an internal note (customers cannot see it)",
     "reply": "Reply",
     "note": "Internal note",
     "send": "Send",
     "sending": "Sending…",
-    "internal": "Internal",
-    "system": "System",
     "you": "You",
-    "attach": "Attach files"
+    "saveNote": "Save note"
   },
   "rating": {
     "title": "How did we do?",
@@ -347,6 +348,19 @@
     "CATEGORY_NAME_TAKEN": "A category with this name already exists.",
     "CATEGORY_NOT_FOUND": "This category no longer exists. Reload the page.",
     "USER_NOT_FOUND": "This user no longer exists. Reload the page.",
-    "USER_NOT_EDITABLE": "Only agents and team leaders can be changed."
+    "USER_NOT_EDITABLE": "Only agents and team leaders can be changed.",
+    "TICKET_NOT_FOUND": "This ticket does not exist, or you cannot open it.",
+    "STATUS_NOT_ALLOWED": "The status has already changed. Check the ticket again.",
+    "CUSTOMER_NOT_FOUND": "No customer is registered with this email.",
+    "AGENT_NOT_FOUND": "This agent no longer exists. Reload the page.",
+    "FILE_TYPE_NOT_ALLOWED": "Only images, PDF and Office files are allowed.",
+    "TOO_MANY_FILES": "You can attach up to 5 files.",
+    "FILE_TOO_BIG": "A file can be at most 10 MB.",
+    "ATTACHMENT_NOT_FOUND": "This file no longer exists."
+  },
+  "events": {
+    "STATUS_CHANGED": "Status changed to {{value}}",
+    "ASSIGNED": "Assigned to {{value}}",
+    "PRIORITY_CHANGED": "Priority changed to {{value}}"
   }
 }

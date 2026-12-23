@@ -1,0 +1,52 @@
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  addMessage,
+  changeTicket,
+  createTicket,
+  getAgents,
+  getMessages,
+  getTicket,
+  getTickets,
+  type NewMessageInput,
+  type TicketChange,
+  type TicketFilter,
+} from '@/api/tickets'
+
+// Every ticket query starts with 'tickets', so one call refreshes lists, details and threads.
+
+export const useTickets = (filter: TicketFilter) =>
+  useQuery({
+    queryKey: ['tickets', 'list', filter],
+    queryFn: () => getTickets(filter),
+    placeholderData: keepPreviousData,
+  })
+
+export const useTicket = (id: string) =>
+  useQuery({ queryKey: ['tickets', 'detail', id], queryFn: () => getTicket(id) })
+
+export const useMessages = (ticketId: string) =>
+  useQuery({ queryKey: ['tickets', 'messages', ticketId], queryFn: () => getMessages(ticketId) })
+
+/** Agents that a ticket can be assigned to. Team leaders and admins only. */
+export const useAgents = () => useQuery({ queryKey: ['agents'], queryFn: getAgents })
+
+function useRefreshTickets() {
+  const queryClient = useQueryClient()
+  return () => queryClient.invalidateQueries({ queryKey: ['tickets'] })
+}
+
+export const useCreateTicket = () =>
+  useMutation({ mutationFn: createTicket, onSuccess: useRefreshTickets() })
+
+/** Refreshes after an error too, because the ticket may have been changed by someone else. */
+export const useChangeTicket = (id: string) =>
+  useMutation({
+    mutationFn: (change: TicketChange) => changeTicket(id, change),
+    onSettled: useRefreshTickets(),
+  })
+
+export const useAddMessage = (ticketId: string) =>
+  useMutation({
+    mutationFn: (input: NewMessageInput) => addMessage(ticketId, input),
+    onSuccess: useRefreshTickets(),
+  })

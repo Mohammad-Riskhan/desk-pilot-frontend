@@ -48,3 +48,64 @@ export interface UserListItem {
   role: Role
   categoryIds: string[]
 }
+
+export type TicketStatus =
+  | 'NEW'
+  | 'OPEN'
+  | 'IN_PROGRESS'
+  | 'WAITING_ON_CUSTOMER'
+  | 'RESOLVED'
+  | 'CLOSED'
+
+export interface TicketListItem {
+  id: string
+  /** Readable number, for example ACME-1042 */
+  key: string
+  subject: string
+  status: TicketStatus
+  priority: Priority
+  categoryName: string
+  customerName: string
+  assigneeName: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+/** What the current user may do with the ticket right now. The API decides this. */
+export interface TicketActions {
+  reply: boolean
+  note: boolean
+  take: boolean
+  assign: boolean
+  changePriority: boolean
+  statuses: TicketStatus[]
+}
+
+export interface TicketDetail {
+  ticket: TicketListItem
+  assigneeId: string | null
+  actions: TicketActions
+}
+
+export interface AttachmentInfo {
+  id: string
+  fileName: string
+  sizeBytes: number
+}
+
+interface MessageBase {
+  id: string
+  authorId: string
+  authorName: string
+  authorRole: Role
+  createdAt: string
+  attachments: AttachmentInfo[]
+}
+
+export type Message = MessageBase &
+  (
+    | { type: 'PUBLIC' | 'NOTE'; body: string }
+    | { type: 'EVENT'; eventType: 'STATUS_CHANGED'; eventValue: TicketStatus }
+    | { type: 'EVENT'; eventType: 'PRIORITY_CHANGED'; eventValue: Priority }
+    | { type: 'EVENT'; eventType: 'ASSIGNED'; eventValue: string }
+  )

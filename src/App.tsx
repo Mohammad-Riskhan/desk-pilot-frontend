@@ -14,9 +14,14 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { CompanySignUpPage } from '@/pages/public/CompanySignUpPage'
 import { LoginPage } from '@/pages/public/LoginPage'
 import { RegisterPage } from '@/pages/public/RegisterPage'
+import { NewTicketPage } from '@/pages/tickets/NewTicketPage'
+import { TicketListPage } from '@/pages/tickets/TicketListPage'
+import { TicketPage } from '@/pages/tickets/detail/TicketPage'
 
 /** Finished pages. Any other menu item shows ComingSoonPage. */
 const pages: Record<string, ReactElement> = {
+  '/tickets': <TicketListPage />,
+  '/queue': <TicketListPage />,
   '/users': <UsersPage />,
   '/categories': <CategoriesPage />,
 }
@@ -58,6 +63,8 @@ function Session() {
                   />
                 </Route>
               ))}
+              <Route path="/tickets/new" element={<NewTicketPage />} />
+              <Route path="/tickets/:id" element={<TicketPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Route>
