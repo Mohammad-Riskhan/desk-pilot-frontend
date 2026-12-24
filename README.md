@@ -4,7 +4,7 @@ DeskPilot is a customer support (ticketing) system that several companies can us
 
 This repo is the **web app** (a single-page app). The API lives in [`desk_pilot_b`](../desk_pilot_b).
 
-> **Status:** this is a demo project that runs on a local machine. Everything in the spec is built except the sample data: company sign-up, customer registration, login, the app layout with a menu for each role, the Users, Categories, SLA and Settings pages for admins, tickets with conversation, attachments and ratings, notifications, live updates, reports, the audit log and the AI help on tickets.
+> **Status:** this is a demo project that runs on a local machine. Everything in the spec is built: company sign-up, customer registration, login, the app layout with a menu for each role, the Users, Categories, SLA and Settings pages for admins, tickets with conversation, attachments and ratings, notifications, live updates, reports, the audit log and the AI help on tickets.
 
 ## What users can do
 
@@ -65,7 +65,7 @@ npm install
 ```bash
 npm run dev
 ```
-Open `http://localhost:5173`. The API only accepts requests from this port.
+Open `http://localhost:5173`. The API only accepts requests from this port. To try the app with sample data, use the logins in the [backend README](../desk_pilot_b/README.md#3-run).
 
 To use an API at another address, set `VITE_API_BASE_URL` in `.env.local` (the default is `http://localhost:8080/api/v1`).
 
