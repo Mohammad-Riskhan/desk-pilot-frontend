@@ -196,13 +196,14 @@
   },
   "rating": {
     "title": "How did we do?",
-    "subtitle": "Rate the help you got on this ticket.",
+    "subtitle": "Rate the help you got. This also closes the ticket.",
     "comment": "Comment",
     "submit": "Send rating",
     "thanks": "Thank you for your feedback!",
     "yourRating": "Your rating",
     "stars": "{{count}} of 5 stars",
-    "reopen": "Still a problem? Reply below to reopen the ticket."
+    "reopen": "Still a problem? Reply below to reopen the ticket.",
+    "label": "Customer rating"
   },
   "ai": {
     "title": "AI assistant",
@@ -245,7 +246,6 @@
   "reports": {
     "title": "Reports",
     "subtitle": "Volume, speed, SLA and customer satisfaction",
-    "range": "Period",
     "last7": "Last 7 days",
     "last30": "Last 30 days",
     "last90": "Last 90 days",
@@ -264,19 +264,18 @@
     "backlogPriority": "Open tickets by priority",
     "agents": "Agent performance",
     "agent": "Agent",
-    "assigned": "Assigned",
-    "open": "Open",
     "handling": "Avg handling",
     "breaches": "SLA breaches",
     "unhappy": "Where customers are unhappy",
     "byCategory": "By category",
     "byAgent": "By agent",
     "lowRatings": "Ratings ≤ 2",
-    "negative": "Negative mood",
-    "tickets": "Tickets",
     "noData": "No data for this period.",
     "showTable": "Show as table",
-    "date": "Date"
+    "date": "Date",
+    "ownSubtitle": "Your own tickets",
+    "ratings": "Ratings",
+    "backlogNote": "Right now, whatever the period"
   },
   "users": {
     "title": "Users",
@@ -333,14 +332,25 @@
     "title": "Audit log",
     "subtitle": "Who changed what, and when. Entries can't be edited or deleted.",
     "action": "Action",
-    "actor": "By",
-    "entity": "Item",
-    "when": "When",
-    "ip": "IP",
-    "changes": "Changes",
     "before": "Before",
     "after": "After",
-    "filterAction": "Filter by action, e.g. TICKET_ASSIGNED"
+    "search": "Search by item or person",
+    "empty": "No entries found.",
+    "actions": {
+      "LOGIN": "Logged in",
+      "TICKET_STATUS_CHANGED": "Ticket status changed",
+      "TICKET_PRIORITY_CHANGED": "Ticket priority changed",
+      "TICKET_ASSIGNED": "Ticket assigned",
+      "TICKET_ESCALATED": "Ticket escalated",
+      "USER_CREATED": "Account created",
+      "USER_RENAMED": "User renamed",
+      "USER_ROLE_CHANGED": "Role changed",
+      "USER_CATEGORIES_CHANGED": "Agent categories changed",
+      "CATEGORY_CREATED": "Category created",
+      "CATEGORY_RENAMED": "Category renamed",
+      "CATEGORY_PRIORITY_CHANGED": "Default priority changed",
+      "SLA_TARGET_CHANGED": "SLA target changed"
+    }
   },
   "realtime": {
     "newTicket": "New ticket received",
@@ -365,7 +375,8 @@
     "TOO_MANY_FILES": "You can attach up to 5 files.",
     "FILE_TOO_BIG": "A file can be at most 10 MB.",
     "ATTACHMENT_NOT_FOUND": "This file no longer exists.",
-    "SLA_TARGETS_INVALID": "Resolution time must be at least the first response time."
+    "SLA_TARGETS_INVALID": "Resolution time must be at least the first response time.",
+    "REPORT_PERIOD_INVALID": "Choose a period of up to one year that starts before it ends."
   },
   "events": {
     "STATUS_CHANGED": "Status changed to {{value}}",
@@ -373,5 +384,10 @@
     "PRIORITY_CHANGED": "Priority changed to {{value}}",
     "ESCALATED": "Escalated after a missed deadline. Priority is now {{value}}",
     "system": "System"
+  },
+  "duration": {
+    "minutes": "{{value}} min",
+    "hours": "{{value}} h",
+    "days": "{{value}} d"
   }
 }

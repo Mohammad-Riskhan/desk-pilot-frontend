@@ -6,6 +6,7 @@ import { useAgents, useChangeTicket } from '@/api/hooks/useTickets'
 import type { TicketChange } from '@/api/tickets'
 import { priorities, type Priority, type TicketDetail, type TicketStatus } from '@/api/types'
 import { TimeLeft } from '@/components/SlaBadges'
+import { Stars } from '@/components/Stars'
 import { PriorityLabel } from '@/components/TicketBadges'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -27,7 +28,7 @@ export function TicketDetails({ detail }: { detail: TicketDetail }) {
   const { t } = useTranslation()
   const formatTime = useFormatTime()
   const { data: user } = useMe()
-  const { ticket, actions, assigneeId } = detail
+  const { ticket, actions, assigneeId, rating } = detail
   const change = useChangeTicket(ticket.id)
   const send = (value: TicketChange) => change.mutate(value)
 
@@ -107,6 +108,12 @@ export function TicketDetails({ detail }: { detail: TicketDetail }) {
               />
             </Item>
           </>
+        )}
+        {rating && (
+          <Item label={t('rating.label')}>
+            <Stars count={rating.stars} />
+            {rating.comment && <p className="whitespace-pre-wrap">{rating.comment}</p>}
+          </Item>
         )}
         <Item label={t('tickets.customer')}>{ticket.customerName}</Item>
         <Item label={t('tickets.category')}>{ticket.categoryName}</Item>

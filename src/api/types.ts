@@ -93,13 +93,22 @@ export interface TicketActions {
   take: boolean
   assign: boolean
   changePriority: boolean
+  rate: boolean
   statuses: TicketStatus[]
+}
+
+export interface Rating {
+  /** 1 to 5 */
+  stars: number
+  comment: string | null
 }
 
 export interface TicketDetail {
   ticket: TicketListItem
   assigneeId: string | null
   actions: TicketActions
+  /** Null until the customer has rated the ticket */
+  rating: Rating | null
 }
 
 export interface AttachmentInfo {

@@ -10,6 +10,7 @@ import { EscalatedBadge } from '@/components/SlaBadges'
 import { StatusBadge } from '@/components/TicketBadges'
 import { cn } from '@/lib/utils'
 import { Conversation } from './Conversation'
+import { RatingForm } from './RatingForm'
 import { TicketDetails } from './TicketDetails'
 
 type Tab = 'conversation' | 'details'
@@ -51,6 +52,7 @@ export function TicketPage() {
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className={cn('min-w-0 lg:block', tab !== 'conversation' && 'hidden')}>
+          {actions.rate && <RatingForm ticketId={ticket.id} />}
           <Conversation ticketId={ticket.id} actions={actions} />
         </div>
         <div className={cn('min-w-0 lg:block', tab !== 'details' && 'hidden')}>

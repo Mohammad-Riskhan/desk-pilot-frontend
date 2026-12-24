@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useState, type ReactElement } from 'react'
+import { lazy, Suspense, useState, type ReactElement } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { Toaster } from 'sonner'
 import { PublicOnly, RequireAuth, RequireRole } from '@/auth/guards'
 import { useToken } from '@/auth/session'
 import { AppLayout } from '@/components/AppLayout'
 import { navItems } from '@/lib/navigation'
+import { AuditPage } from '@/pages/admin/AuditPage'
 import { CategoriesPage } from '@/pages/admin/CategoriesPage'
 import { SlaPage } from '@/pages/admin/SlaPage'
 import { UsersPage } from '@/pages/admin/UsersPage'
@@ -19,10 +20,21 @@ import { NewTicketPage } from '@/pages/tickets/NewTicketPage'
 import { TicketListPage } from '@/pages/tickets/TicketListPage'
 import { TicketPage } from '@/pages/tickets/detail/TicketPage'
 
+// Loaded only when opened, because the chart library is large
+const ReportsPage = lazy(() =>
+  import('@/pages/reports/ReportsPage').then((module) => ({ default: module.ReportsPage })),
+)
+
 /** Finished pages. Any other menu item shows ComingSoonPage. */
 const pages: Record<string, ReactElement> = {
   '/tickets': <TicketListPage />,
   '/queue': <TicketListPage />,
+  '/reports': (
+    <Suspense>
+      <ReportsPage />
+    </Suspense>
+  ),
+  '/audit': <AuditPage />,
   '/users': <UsersPage />,
   '/categories': <CategoriesPage />,
   '/sla': <SlaPage />,

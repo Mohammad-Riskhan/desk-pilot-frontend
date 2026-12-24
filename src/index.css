@@ -16,6 +16,9 @@
   --color-brand-soft: #e2f0ec;
   --color-danger: #b3261e;
   --color-danger-soft: #fcebea;
+  /* Two chart lines that color-blind people can tell apart */
+  --color-chart-1: #2a78d6;
+  --color-chart-2: #eb6834;
 }
 
 @layer base {

@@ -7,10 +7,12 @@ import {
   getMessages,
   getTicket,
   getTickets,
+  rateTicket,
   type NewMessageInput,
   type TicketChange,
   type TicketFilter,
 } from '@/api/tickets'
+import type { Rating } from '@/api/types'
 
 // Every ticket query starts with 'tickets', so one call refreshes lists, details and threads.
 
@@ -28,7 +30,8 @@ export const useMessages = (ticketId: string) =>
   useQuery({ queryKey: ['tickets', 'messages', ticketId], queryFn: () => getMessages(ticketId) })
 
 /** Agents that a ticket can be assigned to. Team leaders and admins only. */
-export const useAgents = () => useQuery({ queryKey: ['agents'], queryFn: getAgents })
+export const useAgents = (enabled = true) =>
+  useQuery({ queryKey: ['agents'], queryFn: getAgents, enabled })
 
 function useRefreshTickets() {
   const queryClient = useQueryClient()
@@ -42,6 +45,12 @@ export const useCreateTicket = () =>
 export const useChangeTicket = (id: string) =>
   useMutation({
     mutationFn: (change: TicketChange) => changeTicket(id, change),
+    onSettled: useRefreshTickets(),
+  })
+
+export const useRateTicket = (id: string) =>
+  useMutation({
+    mutationFn: (rating: Rating) => rateTicket(id, rating),
     onSettled: useRefreshTickets(),
   })
 

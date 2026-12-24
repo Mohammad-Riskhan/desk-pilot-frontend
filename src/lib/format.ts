@@ -11,22 +11,21 @@ export function useFormatTime() {
   return (time: string) => format.format(new Date(time))
 }
 
-/** Shows a length of time in its largest whole unit, for example "3 hours". */
+/** Shows a length of time in its largest unit, for example "3 h" or, with one digit, "3.5 h". */
 export function useFormatDuration() {
-  const { i18n } = useTranslation()
-  return (milliseconds: number) => {
-    const minutes = Math.floor(milliseconds / 60_000)
+  const { t } = useTranslation()
+  return (milliseconds: number, digits = 0) => {
+    const minutes = milliseconds / 60_000
     const [value, unit] =
       minutes < 60
-        ? [minutes, 'minute']
+        ? [minutes, 'minutes']
         : minutes < 48 * 60
-          ? [Math.floor(minutes / 60), 'hour']
-          : [Math.floor(minutes / (24 * 60)), 'day']
-    return new Intl.NumberFormat(i18n.resolvedLanguage, {
-      style: 'unit',
-      unit,
-      unitDisplay: 'long',
-    }).format(value)
+          ? [minutes / 60, 'hours']
+          : [minutes / (24 * 60), 'days']
+    // Rounded down, because 2.6 hours left must not be shown as 3
+    const factor = 10 ** digits
+    // Translated here, because browsers have no Sinhala names for the units
+    return t(`duration.${unit}`, { value: Math.floor(value * factor) / factor })
   }
 }
 

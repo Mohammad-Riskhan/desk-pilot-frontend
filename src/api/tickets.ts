@@ -1,9 +1,11 @@
 import { api } from './axios'
+import { saveFile } from '@/lib/saveFile'
 import type {
   AttachmentInfo,
   Message,
   Page,
   Priority,
+  Rating,
   TicketDetail,
   TicketListItem,
   TicketStatus,
@@ -71,6 +73,9 @@ export function changeTicket(id: string, { type, ...body }: TicketChange) {
   return request.then((res) => res.data)
 }
 
+export const rateTicket = (id: string, rating: Rating) =>
+  api.post<TicketDetail>(`/tickets/${id}/rating`, rating).then((res) => res.data)
+
 export const getMessages = (ticketId: string) =>
   api.get<Message[]>(`/tickets/${ticketId}/messages`).then((res) => res.data)
 
@@ -82,10 +87,5 @@ export const getAgents = () => api.get<AgentOption[]>('/users/agents').then((res
 /** The API needs the token, so the file is fetched first and then given to the browser to save. */
 export async function downloadAttachment({ id, fileName }: AttachmentInfo) {
   const { data } = await api.get<Blob>(`/attachments/${id}`, { responseType: 'blob' })
-  const url = URL.createObjectURL(data)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = fileName
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  saveFile(fileName, data)
 }
