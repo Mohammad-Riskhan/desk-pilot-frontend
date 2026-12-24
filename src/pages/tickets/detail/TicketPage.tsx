@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
+import { isNotFound } from '@/api/axios'
+import { useReadTicketNotifications } from '@/api/hooks/useNotifications'
 import { useTicket } from '@/api/hooks/useTickets'
 import { ChoiceButtons } from '@/components/ChoiceButtons'
 import { QueryState } from '@/components/QueryState'
+import { EscalatedBadge } from '@/components/SlaBadges'
 import { StatusBadge } from '@/components/TicketBadges'
 import { cn } from '@/lib/utils'
 import { Conversation } from './Conversation'
@@ -18,7 +21,10 @@ export function TicketPage() {
   const query = useTicket(id)
   const [tab, setTab] = useState<Tab>('conversation')
 
-  if (!query.data) return <QueryState query={query} />
+  useReadTicketNotifications(id)
+
+  // Not found after it was open means that it was assigned to another agent
+  if (!query.data || isNotFound(query.error)) return <QueryState query={query} />
   const { ticket, actions } = query.data
 
   return (
@@ -26,8 +32,9 @@ export function TicketPage() {
       <header className="mb-4">
         <p className="text-muted">{ticket.key}</p>
         <h1 className="text-2xl font-semibold wrap-anywhere">{ticket.subject}</h1>
-        <p className="mt-2">
+        <p className="mt-2 flex flex-wrap gap-1">
           <StatusBadge status={ticket.status} />
+          {ticket.sla?.escalated && <EscalatedBadge />}
         </p>
       </header>
 

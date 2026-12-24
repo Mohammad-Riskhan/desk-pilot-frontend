@@ -7,22 +7,34 @@ import type { User } from '@/api/types'
 import { endSession } from '@/auth/session'
 import { navItemsFor } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
+import { useLiveUpdates } from '@/realtime/useLiveUpdates'
+import { AvailabilitySwitch } from './AvailabilitySwitch'
 import { LanguageSelect } from './LanguageSelect'
+import { NotificationBell } from './NotificationBell'
 import { Button } from './ui/button'
 
 /** Frame for every page after login: a sidebar on large screens, a drawer on small ones. */
 export function AppLayout() {
+  const { data: user } = useMe()
+  return user ? <Layout user={user} /> : null
+}
+
+function Layout({ user }: { user: User }) {
   const { t } = useTranslation()
   const drawer = useRef<HTMLDialogElement>(null)
-  const { data: user } = useMe()
-  if (!user) return null
+  useLiveUpdates(user)
 
   const closeDrawer = () => drawer.current?.close()
 
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[17rem_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-dvh overflow-y-auto border-r border-line bg-surface lg:block">
-        <Sidebar user={user} />
+        <div className="relative min-h-full">
+          <div className="absolute top-2 right-2">
+            <NotificationBell />
+          </div>
+          <Sidebar user={user} />
+        </div>
       </aside>
 
       <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-surface px-2 py-1.5 lg:hidden">
@@ -34,7 +46,8 @@ export function AppLayout() {
         >
           <Menu aria-hidden />
         </Button>
-        <p className="truncate font-semibold">{user.companyName}</p>
+        <p className="min-w-0 flex-1 truncate font-semibold">{user.companyName}</p>
+        <NotificationBell />
       </header>
 
       {/* The native dialog keeps focus inside and closes with Escape */}
@@ -68,7 +81,7 @@ function Sidebar({ user, onNavigate }: { user: User; onNavigate?: () => void }) 
   const { t } = useTranslation()
   return (
     <div className="flex min-h-full flex-col gap-6 p-4">
-      <div className="pr-12 lg:pr-0">
+      <div className="pr-12">
         <p className="text-sm text-muted">{t('app.name')}</p>
         <p className="text-lg font-semibold wrap-anywhere">{user.companyName}</p>
       </div>
@@ -97,6 +110,7 @@ function Sidebar({ user, onNavigate }: { user: User; onNavigate?: () => void }) 
           <p className="font-medium wrap-anywhere">{user.fullName}</p>
           <p className="text-sm text-muted">{t(`roles.${user.role}`)}</p>
         </div>
+        {user.role === 'AGENT' && <AvailabilitySwitch available={user.available} />}
         <LanguageSelect />
         <Button variant="outline" onClick={() => endSession()}>
           <LogOut aria-hidden className="size-4" />

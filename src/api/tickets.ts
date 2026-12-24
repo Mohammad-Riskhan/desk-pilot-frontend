@@ -9,7 +9,7 @@ import type {
   TicketStatus,
 } from './types'
 
-export type TicketView = 'MINE' | 'UNASSIGNED' | 'OPEN' | 'FINISHED'
+export type TicketView = 'MINE' | 'UNASSIGNED' | 'OPEN' | 'ESCALATED' | 'FINISHED'
 
 export interface TicketFilter {
   /** Staff only; customers always get all their own tickets */
@@ -42,6 +42,7 @@ export type TicketChange =
 export interface AgentOption {
   id: string
   fullName: string
+  available: boolean
 }
 
 function toFormData({ files, ...fields }: NewTicketInput | NewMessageInput) {

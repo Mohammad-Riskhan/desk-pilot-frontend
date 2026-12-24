@@ -7,6 +7,7 @@ import { useToken } from '@/auth/session'
 import { AppLayout } from '@/components/AppLayout'
 import { navItems } from '@/lib/navigation'
 import { CategoriesPage } from '@/pages/admin/CategoriesPage'
+import { SlaPage } from '@/pages/admin/SlaPage'
 import { UsersPage } from '@/pages/admin/UsersPage'
 import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import { HomeRedirect } from '@/pages/HomeRedirect'
@@ -24,6 +25,7 @@ const pages: Record<string, ReactElement> = {
   '/queue': <TicketListPage />,
   '/users': <UsersPage />,
   '/categories': <CategoriesPage />,
+  '/sla': <SlaPage />,
 }
 
 export default function App() {

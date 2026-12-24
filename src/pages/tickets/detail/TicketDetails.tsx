@@ -5,6 +5,7 @@ import { useMe } from '@/api/hooks/useAuth'
 import { useAgents, useChangeTicket } from '@/api/hooks/useTickets'
 import type { TicketChange } from '@/api/tickets'
 import { priorities, type Priority, type TicketDetail, type TicketStatus } from '@/api/types'
+import { TimeLeft } from '@/components/SlaBadges'
 import { PriorityLabel } from '@/components/TicketBadges'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -88,12 +89,54 @@ export function TicketDetails({ detail }: { detail: TicketDetail }) {
         {!actions.assign && (
           <Item label={t('tickets.assignee')}>{ticket.assigneeName ?? t('tickets.unassigned')}</Item>
         )}
+        {ticket.sla && (
+          <>
+            <Item label={t('sla.firstResponse')}>
+              <Deadline
+                dueAt={ticket.sla.firstResponseDueAt}
+                doneAt={ticket.sla.firstRespondedAt}
+                finished={!!ticket.sla.resolvedAt}
+                paused={ticket.sla.paused}
+              />
+            </Item>
+            <Item label={t('sla.resolution')}>
+              <Deadline
+                dueAt={ticket.sla.resolutionDueAt}
+                doneAt={ticket.sla.resolvedAt}
+                paused={ticket.sla.paused}
+              />
+            </Item>
+          </>
+        )}
         <Item label={t('tickets.customer')}>{ticket.customerName}</Item>
         <Item label={t('tickets.category')}>{ticket.categoryName}</Item>
         <Item label={t('tickets.created')}>{formatTime(ticket.createdAt)}</Item>
         <Item label={t('tickets.updated')}>{formatTime(ticket.updatedAt)}</Item>
       </dl>
     </section>
+  )
+}
+
+function Deadline({
+  dueAt,
+  doneAt,
+  finished = false,
+  paused,
+}: {
+  dueAt: string
+  doneAt: string | null
+  /** The ticket was finished, so this deadline no longer matters */
+  finished?: boolean
+  paused: boolean
+}) {
+  const { t } = useTranslation()
+  const formatTime = useFormatTime()
+  if (doneAt) return new Date(doneAt) <= new Date(dueAt) ? t('sla.met') : t('sla.missed')
+  if (finished) return '–'
+  return (
+    <>
+      {formatTime(dueAt)} <TimeLeft dueAt={dueAt} paused={paused} />
+    </>
   )
 }
 
@@ -119,7 +162,10 @@ function AssigneeSelect({
 }) {
   const { t } = useTranslation()
   const agents = useAgents()
-  const options = (agents.data ?? []).map(({ id, fullName }) => ({ value: id, label: fullName }))
+  const options = (agents.data ?? []).map(({ id, fullName, available }) => ({
+    value: id,
+    label: available ? fullName : `${fullName} (${t('nav.away')})`,
+  }))
   // The current assignee may no longer be an agent
   if (assigneeId && !options.some((option) => option.value === assigneeId)) {
     options.unshift({ value: assigneeId, label: assigneeName ?? '' })

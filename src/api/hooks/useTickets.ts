@@ -45,8 +45,11 @@ export const useChangeTicket = (id: string) =>
     onSettled: useRefreshTickets(),
   })
 
-export const useAddMessage = (ticketId: string) =>
-  useMutation({
+export function useAddMessage(ticketId: string) {
+  const refresh = useRefreshTickets()
+  return useMutation({
     mutationFn: (input: NewMessageInput) => addMessage(ticketId, input),
-    onSuccess: useRefreshTickets(),
+    // Not awaited: the form must clear at once, before the user types the next message
+    onSuccess: () => void refresh(),
   })
+}

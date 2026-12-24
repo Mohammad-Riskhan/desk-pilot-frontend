@@ -94,7 +94,8 @@
     "tooManyFiles": "You can attach up to 5 files",
     "companyCode": "Use 2–20 English letters or numbers, without spaces",
     "passwordChars": "Use only English letters, numbers and symbols",
-    "fileType": "{{name}} is not an image, PDF or Office file"
+    "fileType": "{{name}} is not an image, PDF or Office file",
+    "minutes": "Enter a whole number from 1 to 43200."
   },
   "signup": {
     "title": "Create your company's help desk",
@@ -174,12 +175,13 @@
     "resolution": "Resolution",
     "firstResponseMinutes": "First response (minutes)",
     "resolutionMinutes": "Resolution (minutes)",
-    "dueIn": "due {{time}}",
-    "overdue": "overdue {{time}}",
+    "dueIn": "due in {{time}}",
+    "overdue": "overdue by {{time}}",
     "met": "met",
     "paused": "paused",
     "saved": "SLA rules saved",
-    "invalid": "Resolution time must be at least the first response time."
+    "invalid": "Resolution time must be at least the first response time.",
+    "missed": "missed"
   },
   "conversation": {
     "title": "Conversation",
@@ -232,7 +234,13 @@
     "title": "Notifications",
     "empty": "You're all caught up.",
     "markAll": "Mark all as read",
-    "open": "Open notifications"
+    "open": "Open notifications",
+    "types": {
+      "ASSIGNED": "{{key}} was assigned to you",
+      "REPLY": "New reply on {{key}}",
+      "SLA_WARNING": "{{key}} is close to its deadline",
+      "ESCALATED": "{{key}} missed its deadline and was escalated"
+    }
   },
   "reports": {
     "title": "Reports",
@@ -356,11 +364,14 @@
     "FILE_TYPE_NOT_ALLOWED": "Only images, PDF and Office files are allowed.",
     "TOO_MANY_FILES": "You can attach up to 5 files.",
     "FILE_TOO_BIG": "A file can be at most 10 MB.",
-    "ATTACHMENT_NOT_FOUND": "This file no longer exists."
+    "ATTACHMENT_NOT_FOUND": "This file no longer exists.",
+    "SLA_TARGETS_INVALID": "Resolution time must be at least the first response time."
   },
   "events": {
     "STATUS_CHANGED": "Status changed to {{value}}",
     "ASSIGNED": "Assigned to {{value}}",
-    "PRIORITY_CHANGED": "Priority changed to {{value}}"
+    "PRIORITY_CHANGED": "Priority changed to {{value}}",
+    "ESCALATED": "Escalated after a missed deadline. Priority is now {{value}}",
+    "system": "System"
   }
 }

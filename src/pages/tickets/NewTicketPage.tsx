@@ -46,9 +46,11 @@ export function NewTicketPage() {
     create.mutate(
       { ...values, customerEmail: isStaff ? customerEmail : undefined, files },
       {
-        onSuccess: ({ ticket }) => {
+        onSuccess: ({ ticket, assigneeId }) => {
           toast.success(t('tickets.createdToast', { key: ticket.key }))
-          navigate(`/tickets/${ticket.id}`, { replace: true })
+          // Agents cannot open a ticket that was assigned to someone else
+          const canOpen = user?.role !== 'AGENT' || !assigneeId || assigneeId === user.id
+          navigate(canOpen ? `/tickets/${ticket.id}` : '/queue', { replace: true })
         },
       },
     ),

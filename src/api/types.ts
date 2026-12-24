@@ -5,6 +5,9 @@ export interface User {
   fullName: string
   email: string
   role: Role
+  /** Agents only: whether they get new tickets */
+  available: boolean
+  tenantId: string
   companyCode: string
   companyName: string
 }
@@ -57,6 +60,16 @@ export type TicketStatus =
   | 'RESOLVED'
   | 'CLOSED'
 
+export interface SlaInfo {
+  firstResponseDueAt: string
+  firstRespondedAt: string | null
+  resolutionDueAt: string
+  resolvedAt: string | null
+  /** The deadlines will move forward when the timer continues */
+  paused: boolean
+  escalated: boolean
+}
+
 export interface TicketListItem {
   id: string
   /** Readable number, for example ACME-1042 */
@@ -69,6 +82,8 @@ export interface TicketListItem {
   assigneeName: string | null
   createdAt: string
   updatedAt: string
+  /** Null for customers */
+  sla: SlaInfo | null
 }
 
 /** What the current user may do with the ticket right now. The API decides this. */
@@ -95,17 +110,23 @@ export interface AttachmentInfo {
 
 interface MessageBase {
   id: string
-  authorId: string
-  authorName: string
-  authorRole: Role
   createdAt: string
   attachments: AttachmentInfo[]
 }
 
-export type Message = MessageBase &
-  (
-    | { type: 'PUBLIC' | 'NOTE'; body: string }
-    | { type: 'EVENT'; eventType: 'STATUS_CHANGED'; eventValue: TicketStatus }
-    | { type: 'EVENT'; eventType: 'PRIORITY_CHANGED'; eventValue: Priority }
-    | { type: 'EVENT'; eventType: 'ASSIGNED'; eventValue: string }
-  )
+interface WrittenMessage {
+  type: 'PUBLIC' | 'NOTE'
+  body: string
+  authorId: string
+  authorName: string
+  authorRole: Role
+}
+
+/** authorName is null when the system did it, for example an automatic assignment. */
+type TicketEvent = { type: 'EVENT'; authorName: string | null } & (
+  | { eventType: 'STATUS_CHANGED'; eventValue: TicketStatus }
+  | { eventType: 'PRIORITY_CHANGED' | 'ESCALATED'; eventValue: Priority }
+  | { eventType: 'ASSIGNED'; eventValue: string }
+)
+
+export type Message = MessageBase & (WrittenMessage | TicketEvent)

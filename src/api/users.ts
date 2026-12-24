@@ -22,6 +22,9 @@ export interface CreateStaffInput extends UpdateStaffInput {
   password: string
 }
 
+export const setAvailable = (available: boolean) =>
+  api.put('/users/me/availability', { available })
+
 export const getUsers = (filter: UserFilter) =>
   api.get<Page<UserListItem>>('/users', { params: filter }).then((res) => res.data)
 

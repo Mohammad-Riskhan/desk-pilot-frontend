@@ -24,6 +24,9 @@ api.interceptors.response.use(undefined, (error: unknown) => {
   return Promise.reject(error)
 })
 
+export const isNotFound = (error: unknown) =>
+  axios.isAxiosError(error) && error.response?.status === 404
+
 /** Returns translation keys for an error, the most specific first. */
 export function errorKeys(error: unknown): string[] {
   if (axios.isAxiosError<ApiError>(error)) {

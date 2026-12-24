@@ -34,12 +34,14 @@ function EventLine({ event }: { event: Extract<Message, { type: 'EVENT' }> }) {
   const value = {
     STATUS_CHANGED: () => t(`status.${event.eventValue}`),
     PRIORITY_CHANGED: () => t(`priority.${event.eventValue}`),
+    ESCALATED: () => t(`priority.${event.eventValue}`),
     ASSIGNED: () => event.eventValue,
   }[event.eventType]()
 
   return (
     <p className="px-4 text-center text-sm text-muted wrap-anywhere">
-      {t(`events.${event.eventType}`, { value })} · {event.authorName} · {formatTime(event.createdAt)}
+      {t(`events.${event.eventType}`, { value })} · {event.authorName ?? t('events.system')} ·{' '}
+      {formatTime(event.createdAt)}
     </p>
   )
 }

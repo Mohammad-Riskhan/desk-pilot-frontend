@@ -59,6 +59,7 @@ export function MessageForm({ ticketId, actions }: { ticketId: string; actions: 
         rows={4}
         maxLength={10000}
         value={body}
+        readOnly={add.isPending}
         onChange={(event) => setBody(event.target.value)}
       />
       <FilePicker files={files} onChange={setFiles} />

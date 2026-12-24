@@ -10,6 +10,7 @@ import { ChoiceButtons } from '@/components/ChoiceButtons'
 import { PageHeader } from '@/components/PageHeader'
 import { Pagination } from '@/components/Pagination'
 import { QueryState } from '@/components/QueryState'
+import { EscalatedBadge, NextDeadline } from '@/components/SlaBadges'
 import { PriorityLabel, StatusBadge } from '@/components/TicketBadges'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { TextField } from '@/components/ui/text-field'
@@ -20,10 +21,11 @@ const viewLabels: Record<TicketView, string> = {
   MINE: 'tickets.tabMine',
   UNASSIGNED: 'tickets.tabUnassigned',
   OPEN: 'tickets.tabAll',
+  ESCALATED: 'tickets.tabEscalated',
   FINISHED: 'tickets.tabClosed',
 }
 const agentViews: TicketView[] = ['MINE', 'UNASSIGNED', 'FINISHED']
-const managerViews: TicketView[] = ['OPEN', 'UNASSIGNED', 'FINISHED']
+const managerViews: TicketView[] = ['OPEN', 'UNASSIGNED', 'ESCALATED', 'FINISHED']
 
 /** "My tickets" for customers and the ticket queue for staff. */
 export function TicketListPage() {
@@ -109,13 +111,21 @@ function TicketRow({ ticket, isCustomer }: { ticket: TicketListItem; isCustomer:
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:block">
-          <StatusBadge status={ticket.status} />
+          <div className="flex flex-wrap gap-1">
+            <StatusBadge status={ticket.status} />
+            {ticket.sla?.escalated && <EscalatedBadge />}
+          </div>
           <p className="text-sm text-muted wrap-anywhere md:mt-1">
             {ticket.assigneeName ?? t('tickets.unassigned')}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 md:block">
           <PriorityLabel priority={ticket.priority} />
+          {ticket.sla && (
+            <p>
+              <NextDeadline sla={ticket.sla} />
+            </p>
+          )}
           <p className="text-sm text-muted">{formatTime(ticket.createdAt)}</p>
         </div>
       </Link>
