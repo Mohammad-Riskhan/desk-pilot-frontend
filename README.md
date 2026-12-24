@@ -4,7 +4,7 @@ DeskPilot is a customer support (ticketing) system that several companies can us
 
 This repo is the **web app** (a single-page app). The API lives in [`desk_pilot_b`](../desk_pilot_b).
 
-> **Status:** this is a demo project that runs on a local machine. It is built step by step following the spec. **Working now:** company sign-up, customer registration, login, the app layout with a menu for each role, the Users, Categories and SLA pages for admins, tickets with conversation, attachments and ratings, notifications, live updates, reports and the audit log. Other pages show a placeholder, and the rest of this page describes the planned design.
+> **Status:** this is a demo project that runs on a local machine. It is built step by step following the spec. **Working now:** company sign-up, customer registration, login, the app layout with a menu for each role, the Users, Categories and SLA pages for admins, tickets with conversation, attachments and ratings, notifications, live updates, reports, the audit log and the AI help on tickets. The settings page shows a placeholder, and the rest of this page describes the planned design.
 
 ## What users can do
 
