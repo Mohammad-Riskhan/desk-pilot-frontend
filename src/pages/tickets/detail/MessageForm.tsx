@@ -1,6 +1,8 @@
+import { Sparkles } from 'lucide-react'
 import { useState, type SubmitEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorKeys } from '@/api/axios'
+import { useDraftReply } from '@/api/hooks/useAi'
 import { useAddMessage } from '@/api/hooks/useTickets'
 import type { TicketActions } from '@/api/types'
 import { ChoiceButtons } from '@/components/ChoiceButtons'
@@ -16,6 +18,7 @@ type Kind = 'reply' | 'note'
 export function MessageForm({ ticketId, actions }: { ticketId: string; actions: TicketActions }) {
   const { t } = useTranslation()
   const add = useAddMessage(ticketId)
+  const draft = useDraftReply(ticketId)
   const [chosen, setChosen] = useState<Kind>('reply')
   const [body, setBody] = useState('')
   const [files, setFiles] = useState<File[]>([])
@@ -59,9 +62,26 @@ export function MessageForm({ ticketId, actions }: { ticketId: string; actions: 
         rows={4}
         maxLength={10000}
         value={body}
-        readOnly={add.isPending}
+        readOnly={add.isPending || draft.isPending}
         onChange={(event) => setBody(event.target.value)}
       />
+      {kind === 'reply' && actions.draftReply && (
+        <div className="grid gap-2">
+          {draft.isError && <Alert tone="danger">{t(errorKeys(draft.error))}</Alert>}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Button
+              variant="outline"
+              // Never replaces text that the agent already typed
+              disabled={draft.isPending || add.isPending || !!body.trim()}
+              onClick={() => draft.mutate(undefined, { onSuccess: setBody })}
+            >
+              <Sparkles aria-hidden className="size-4" />
+              {draft.isPending ? t('ai.drafting') : t('ai.draft')}
+            </Button>
+            <p className="text-sm text-muted">{t('ai.draftHint')}</p>
+          </div>
+        </div>
+      )}
       <FilePicker files={files} onChange={setFiles} />
       <Button type="submit" className="justify-self-end" disabled={add.isPending || !body.trim()}>
         {add.isPending

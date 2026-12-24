@@ -3,6 +3,7 @@ import {
   addMessage,
   changeTicket,
   createTicket,
+  decideSuggestion,
   getAgents,
   getMessages,
   getTicket,
@@ -51,6 +52,13 @@ export const useChangeTicket = (id: string) =>
 export const useRateTicket = (id: string) =>
   useMutation({
     mutationFn: (rating: Rating) => rateTicket(id, rating),
+    onSettled: useRefreshTickets(),
+  })
+
+/** Accepts or ignores the AI suggestion. */
+export const useDecideSuggestion = (id: string) =>
+  useMutation({
+    mutationFn: (accept: boolean) => decideSuggestion(id, accept),
     onSettled: useRefreshTickets(),
   })
 

@@ -7,8 +7,9 @@ import { useTicket } from '@/api/hooks/useTickets'
 import { ChoiceButtons } from '@/components/ChoiceButtons'
 import { QueryState } from '@/components/QueryState'
 import { EscalatedBadge } from '@/components/SlaBadges'
-import { StatusBadge } from '@/components/TicketBadges'
+import { StatusBadge, UnhappyBadge } from '@/components/TicketBadges'
 import { cn } from '@/lib/utils'
+import { AiPanel } from './AiPanel'
 import { Conversation } from './Conversation'
 import { RatingForm } from './RatingForm'
 import { TicketDetails } from './TicketDetails'
@@ -36,6 +37,7 @@ export function TicketPage() {
         <p className="mt-2 flex flex-wrap gap-1">
           <StatusBadge status={ticket.status} />
           {ticket.sla?.escalated && <EscalatedBadge />}
+          {ticket.unhappy && <UnhappyBadge />}
         </p>
       </header>
 
@@ -50,9 +52,11 @@ export function TicketPage() {
         />
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      {/* The key clears a half-written reply and the summary when another ticket is opened */}
+      <div key={ticket.id} className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className={cn('min-w-0 lg:block', tab !== 'conversation' && 'hidden')}>
           {actions.rate && <RatingForm ticketId={ticket.id} />}
+          <AiPanel detail={query.data} />
           <Conversation ticketId={ticket.id} actions={actions} />
         </div>
         <div className={cn('min-w-0 lg:block', tab !== 'details' && 'hidden')}>

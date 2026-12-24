@@ -15,7 +15,9 @@ export interface Satisfaction {
   ratings: number
   /** 1 or 2 stars */
   lowRatings: number
-  avgRating: number
+  avgRating: number | null
+  /** Tickets where the customer sounded angry to the AI */
+  unhappyTickets: number
 }
 
 /** Averages and percentages are null when there is nothing to calculate them from. */

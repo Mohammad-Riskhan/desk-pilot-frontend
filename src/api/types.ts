@@ -84,6 +84,8 @@ export interface TicketListItem {
   updatedAt: string
   /** Null for customers */
   sla: SlaInfo | null
+  /** The AI found that the customer sounds angry. Always false for customers. */
+  unhappy: boolean
 }
 
 /** What the current user may do with the ticket right now. The API decides this. */
@@ -94,6 +96,8 @@ export interface TicketActions {
   assign: boolean
   changePriority: boolean
   rate: boolean
+  draftReply: boolean
+  summarize: boolean
   statuses: TicketStatus[]
 }
 
@@ -103,12 +107,20 @@ export interface Rating {
   comment: string | null
 }
 
+/** What the AI would change. A value is null if the ticket already has it. */
+export interface TriageSuggestion {
+  categoryName: string | null
+  priority: Priority | null
+}
+
 export interface TicketDetail {
   ticket: TicketListItem
   assigneeId: string | null
   actions: TicketActions
   /** Null until the customer has rated the ticket */
   rating: Rating | null
+  /** Null unless there is one that the user may accept */
+  suggestion: TriageSuggestion | null
 }
 
 export interface AttachmentInfo {
@@ -135,7 +147,7 @@ interface WrittenMessage {
 type TicketEvent = { type: 'EVENT'; authorName: string | null } & (
   | { eventType: 'STATUS_CHANGED'; eventValue: TicketStatus }
   | { eventType: 'PRIORITY_CHANGED' | 'ESCALATED'; eventValue: Priority }
-  | { eventType: 'ASSIGNED'; eventValue: string }
+  | { eventType: 'ASSIGNED' | 'CATEGORY_CHANGED'; eventValue: string }
 )
 
 export type Message = MessageBase & (WrittenMessage | TicketEvent)

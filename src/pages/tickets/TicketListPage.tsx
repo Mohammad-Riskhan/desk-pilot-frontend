@@ -11,7 +11,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { Pagination } from '@/components/Pagination'
 import { QueryState } from '@/components/QueryState'
 import { EscalatedBadge, NextDeadline } from '@/components/SlaBadges'
-import { PriorityLabel, StatusBadge } from '@/components/TicketBadges'
+import { PriorityLabel, StatusBadge, UnhappyBadge } from '@/components/TicketBadges'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { TextField } from '@/components/ui/text-field'
 import { useFormatTime } from '@/lib/format'
@@ -114,6 +114,7 @@ function TicketRow({ ticket, isCustomer }: { ticket: TicketListItem; isCustomer:
           <div className="flex flex-wrap gap-1">
             <StatusBadge status={ticket.status} />
             {ticket.sla?.escalated && <EscalatedBadge />}
+            {ticket.unhappy && <UnhappyBadge />}
           </div>
           <p className="text-sm text-muted wrap-anywhere md:mt-1">
             {ticket.assigneeName ?? t('tickets.unassigned')}

@@ -76,6 +76,9 @@ export function changeTicket(id: string, { type, ...body }: TicketChange) {
 export const rateTicket = (id: string, rating: Rating) =>
   api.post<TicketDetail>(`/tickets/${id}/rating`, rating).then((res) => res.data)
 
+export const decideSuggestion = (id: string, accept: boolean) =>
+  api.post<TicketDetail>(`/tickets/${id}/suggestion`, { accept }).then((res) => res.data)
+
 export const getMessages = (ticketId: string) =>
   api.get<Message[]>(`/tickets/${ticketId}/messages`).then((res) => res.data)
 

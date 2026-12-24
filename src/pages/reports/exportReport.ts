@@ -12,8 +12,20 @@ export function exportReport(report: Report, { from, to }: { from: string; to: s
   const satisfaction = (title: string, nameKey: string, groups: Satisfaction[]): CsvRow[] => [
     [],
     [title],
-    [t(nameKey), t('reports.lowRatings'), t('reports.ratings'), t('reports.avgRating')],
-    ...groups.map((group) => [group.name, group.lowRatings, group.ratings, round(group.avgRating)]),
+    [
+      t(nameKey),
+      t('reports.lowRatings'),
+      t('reports.unhappyTickets'),
+      t('reports.ratings'),
+      t('reports.avgRating'),
+    ],
+    ...groups.map((group) => [
+      group.name,
+      group.lowRatings,
+      group.unhappyTickets,
+      group.ratings,
+      round(group.avgRating),
+    ]),
   ]
 
   downloadCsv(`report_${from}_${to}.csv`, [

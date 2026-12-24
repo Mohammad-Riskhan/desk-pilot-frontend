@@ -33,3 +33,9 @@ export function PriorityLabel({ priority }: { priority: Priority }) {
     </span>
   )
 }
+
+/** The AI found that the customer sounds angry. Staff only. */
+export function UnhappyBadge() {
+  const { t } = useTranslation()
+  return <span className={cn(badge, 'bg-amber-100 text-amber-900')}>{t('ai.unhappy')}</span>
+}

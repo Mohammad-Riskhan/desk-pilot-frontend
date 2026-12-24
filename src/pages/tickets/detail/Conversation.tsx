@@ -36,6 +36,7 @@ function EventLine({ event }: { event: Extract<Message, { type: 'EVENT' }> }) {
     PRIORITY_CHANGED: () => t(`priority.${event.eventValue}`),
     ESCALATED: () => t(`priority.${event.eventValue}`),
     ASSIGNED: () => event.eventValue,
+    CATEGORY_CHANGED: () => event.eventValue,
   }[event.eventType]()
 
   return (

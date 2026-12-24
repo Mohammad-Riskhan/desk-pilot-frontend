@@ -206,10 +206,17 @@ function ReportContent({ report }: { report: Report }) {
             <div key={titleKey} className="min-w-0">
               <h3 className="mb-2 font-medium">{t(titleKey)}</h3>
               <ReportTable
-                columns={[t(nameKey), t('reports.lowRatings'), t('reports.ratings'), t('reports.avgRating')]}
+                columns={[
+                  t(nameKey),
+                  t('reports.lowRatings'),
+                  t('reports.unhappyTickets'),
+                  t('reports.ratings'),
+                  t('reports.avgRating'),
+                ]}
                 rows={groups.map((group) => [
                   group.name,
                   show(group.lowRatings),
+                  show(group.unhappyTickets),
                   show(group.ratings),
                   show(group.avgRating),
                 ])}
