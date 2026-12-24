@@ -16,6 +16,8 @@ export const auditActions = [
   'CATEGORY_RENAMED',
   'CATEGORY_PRIORITY_CHANGED',
   'SLA_TARGET_CHANGED',
+  'COMPANY_RENAMED',
+  'AI_SWITCHED',
 ] as const
 export type AuditAction = (typeof auditActions)[number]
 

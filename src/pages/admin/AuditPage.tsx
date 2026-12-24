@@ -115,6 +115,8 @@ function useEntryText({ action, subject, before, after }: AuditEntry) {
         return value || t('users.allCategories')
       case 'SLA_TARGET_CHANGED':
         return `${value} ${t('common.minutes')}`
+      case 'AI_SWITCHED':
+        return t(value === 'true' ? 'settings.on' : 'settings.off')
       case 'TICKET_ASSIGNED':
         return value ?? t('tickets.unassigned')
       default:

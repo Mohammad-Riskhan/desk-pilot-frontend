@@ -38,7 +38,6 @@
     "notAllowed": "You don't have access to this page.",
     "notFound": "Page not found",
     "goHome": "Go to home",
-    "comingSoon": "This page is not built yet.",
     "pages": "Pages",
     "remove": "Remove"
   },
@@ -299,24 +298,14 @@
   },
   "settings": {
     "title": "Settings",
-    "company": "Company",
-    "companyName": "Company name",
-    "address": "Web address",
+    "subtitle": "For the whole company",
+    "companyCode": "Company code",
+    "companyCodeHint": "Customers and staff enter this code to log in. It cannot be changed.",
     "ai": "AI features",
-    "aiHint": "AI only suggests. Agents always decide, and drafts are never sent automatically.",
-    "aiServerOff": "No Claude API key is configured on the server, so AI features cannot run.",
-    "aiTriage": "Triage new tickets (category and priority)",
-    "aiDrafts": "Reply drafts in English, Sinhala and Tamil",
-    "aiSummary": "Thread summaries",
-    "aiSentiment": "Flag angry or unhappy customers",
-    "aiStats": "AI usage (last 30 days)",
-    "feature": "Feature",
-    "calls": "Calls",
-    "failed": "Failed",
-    "latency": "Avg time",
-    "acceptance": "Accepted",
-    "model": "Model: {{model}}",
-    "saved": "Settings saved"
+    "aiHint": "Suggestions, unhappy customer flags, reply drafts and summaries. When this is off, no ticket text is sent to the AI.",
+    "saved": "Settings saved",
+    "on": "On",
+    "off": "Off"
   },
   "audit": {
     "title": "Audit log",
@@ -340,7 +329,9 @@
       "CATEGORY_CREATED": "Category created",
       "CATEGORY_RENAMED": "Category renamed",
       "CATEGORY_PRIORITY_CHANGED": "Default priority changed",
-      "SLA_TARGET_CHANGED": "SLA target changed"
+      "SLA_TARGET_CHANGED": "SLA target changed",
+      "COMPANY_RENAMED": "Company renamed",
+      "AI_SWITCHED": "AI features switched"
     }
   },
   "realtime": {

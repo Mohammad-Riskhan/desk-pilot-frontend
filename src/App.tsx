@@ -8,9 +8,9 @@ import { AppLayout } from '@/components/AppLayout'
 import { navItems } from '@/lib/navigation'
 import { AuditPage } from '@/pages/admin/AuditPage'
 import { CategoriesPage } from '@/pages/admin/CategoriesPage'
+import { SettingsPage } from '@/pages/admin/SettingsPage'
 import { SlaPage } from '@/pages/admin/SlaPage'
 import { UsersPage } from '@/pages/admin/UsersPage'
-import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import { HomeRedirect } from '@/pages/HomeRedirect'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { CompanySignUpPage } from '@/pages/public/CompanySignUpPage'
@@ -25,7 +25,7 @@ const ReportsPage = lazy(() =>
   import('@/pages/reports/ReportsPage').then((module) => ({ default: module.ReportsPage })),
 )
 
-/** Finished pages. Any other menu item shows ComingSoonPage. */
+/** The page for each menu item in lib/navigation.ts. */
 const pages: Record<string, ReactElement> = {
   '/tickets': <TicketListPage />,
   '/queue': <TicketListPage />,
@@ -38,6 +38,7 @@ const pages: Record<string, ReactElement> = {
   '/users': <UsersPage />,
   '/categories': <CategoriesPage />,
   '/sla': <SlaPage />,
+  '/settings': <SettingsPage />,
 }
 
 export default function App() {
@@ -71,10 +72,7 @@ function Session() {
               <Route index element={<HomeRedirect />} />
               {navItems.map((item) => (
                 <Route key={item.path} element={<RequireRole roles={item.roles} />}>
-                  <Route
-                    path={item.path}
-                    element={pages[item.path] ?? <ComingSoonPage titleKey={item.labelKey} />}
-                  />
+                  <Route path={item.path} element={pages[item.path]} />
                 </Route>
               ))}
               <Route path="/tickets/new" element={<NewTicketPage />} />
