@@ -65,16 +65,16 @@ npm install
 ```bash
 npm run dev
 ```
-Open `http://localhost:5173`. The API only accepts requests from this port. To try the app with sample data, use the logins in the [backend README](../desk_pilot_b/README.md#3-run).
+Open `http://localhost:5173`. The API only accepts requests from this port. To try the app with sample data, click a role under **Demo logins** on the login page. It fills in the form.
 
-To use an API at another address, set `VITE_API_BASE_URL` in `.env.local` (the default is `http://localhost:8080/api/v1`).
+To use another API with `npm run dev`, set `VITE_API_BASE_URL` in `.env.development.local` (the default is `http://localhost:8080/api/v1`).
 
 ### Scripts
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Start the dev server with hot reload |
-| `npm run build` | Type-check and build into `dist/` |
+| `npm run build` | Type-check and build into `dist/`, for the online API set in `.env.production` |
 | `npm run preview` | Serve the build locally |
 | `npm run lint` | Run ESLint |
 

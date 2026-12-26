@@ -1,0 +1,50 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [development]
+
+permissions:
+  contents: read
+
+# One deployment at a time
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          VITE_API_BASE_URL: https://deskpilotbk.riskhan.me/api/v1
+
+      # The key can only write inside /var/www/deskpilot, which is "./" here.
+      # index.html goes last, so it never points to files that are not there yet.
+      # Old files stay, so pages that are already open keep working.
+      - name: Deploy
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$EC2_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          (umask 077; printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/deploy_key)
+          export RSYNC_RSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes"
+          rsync -rz --chmod=D755,F644 --exclude=/index.html dist/ "deskpilotdeploy@$EC2_HOST:./"
+          rsync -z --chmod=F644 dist/index.html "deskpilotdeploy@$EC2_HOST:./"
+
+      - name: Check the public address
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          curl -s --retry 5 --retry-all-errors --resolve "deskpilot.riskhan.me:443:$EC2_HOST" \
+            https://deskpilot.riskhan.me/login | cmp - dist/index.html
