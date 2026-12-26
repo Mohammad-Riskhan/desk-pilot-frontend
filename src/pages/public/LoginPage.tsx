@@ -18,14 +18,28 @@ const schema = z.object({
   password: z.string().min(1, 'validation.required'),
 })
 
+/** The accounts of the sample data, which the backend loads into an empty database. */
+const demoAccounts = [
+  { email: 'admin@demo.lk', role: 'COMPANY_ADMIN' },
+  { email: 'leader@demo.lk', role: 'TEAM_LEADER' },
+  { email: 'agent1@demo.lk', role: 'AGENT', number: 1 },
+  { email: 'agent2@demo.lk', role: 'AGENT', number: 2 },
+  { email: 'customer@demo.lk', role: 'CUSTOMER' },
+]
+
 export function LoginPage() {
   const { t } = useTranslation()
   const login = useLogin()
-  const { register, handleSubmit, formState } = useForm({
+  const { register, handleSubmit, formState, reset } = useForm({
     resolver: zodResolver(schema),
     defaultValues: { companyCode: '', email: '', password: '' },
   })
   const { errors } = formState
+
+  const fillIn = (demoEmail: string) => {
+    login.reset()
+    reset({ companyCode: 'DEMO', email: demoEmail, password: 'Demo12345' })
+  }
 
   return (
     <AuthLayout title={t('auth.loginTitle')}>
@@ -61,6 +75,19 @@ export function LoginPage() {
           {login.isPending ? t('common.loading') : t('auth.login')}
         </Button>
       </form>
+      <section aria-labelledby="demo-title" className="mt-6 border-t border-line pt-4">
+        <h2 id="demo-title" className="font-medium">
+          {t('auth.demoTitle')}
+        </h2>
+        <p>{t('auth.demoHint')}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {demoAccounts.map(({ email, role, number }) => (
+            <Button key={email} variant="outline" onClick={() => fillIn(email)}>
+              {t(`roles.${role}`)} {number}
+            </Button>
+          ))}
+        </div>
+      </section>
       <div className="mt-6 grid gap-1 border-t border-line pt-4">
         <p>
           {t('auth.noAccount')}{' '}
